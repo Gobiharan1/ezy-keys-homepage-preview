@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 390" preserveAspectRatio="none">
+  <defs>
+    <pattern id="grid" width="140" height="126" patternUnits="userSpaceOnUse" patternTransform="rotate(11) scale(.72)">
+      <path stroke="#fcfff9" stroke-width="3.5" fill="none" d="M0 0H140V126H0ZM24 0V42M0 42H98V0M61 42V0m-9 42v84M0 67h52m-52 24h52m22 35V79a9 9 0 0 1 9-9h57m-66 35h66M116 70v35"/>
+    </pattern>
+    <pattern id="east" width="134" height="134" patternUnits="userSpaceOnUse" patternTransform="rotate(-22) scale(.68)">
+      <path stroke="#fff" fill="none" stroke-width="3.3" d="M0 0H134V134H0ZM0 28H134M71 28v40h63M96 28v40m0 32h38m-86 34v-24a12 12 0 0 1 12-12h36V68M0 58h48V28M33 58v40H0"/>
+    </pattern>
+    <path id="routes" d="M-30 9C118 52 243-13 353 29S584 152 773 45M-14-28L375 421M69-18L38 124Q35 143 56 150L376 216Q390 220 400 196L490-14M4 418L87 224Q94 209 123 213L534 270Q562 273 573 249L706 0M327-20L303 182Q300 212 284 220L218 256Q208 261 203 277L169 404M495 423L560-20M-20 270L353 327Q390 333 422 325L747 253M277 411Q352 343 394 319T607 192L736 178M392-4L403 117L451 182Q456 190 468 191L746 218M88 107L439 135M565 390L636 300Q650 284 690 294L758 317"/>
+  </defs>
+  <rect width="720" height="390" fill="#e4f0e5"/>
+  <path fill="#dbeee0" d="M0 0H313L288 212L180 309L0 262ZM720 0V390H497L568 0Z"/>
+  <rect width="720" height="390" fill="url(#grid)"/>
+  <path fill="#e7f0e3" d="M300 186L320 8L358 29L582 111L754 51L749 248L403 330Z"/>
+  <path fill="url(#east)" d="M300 186L320 8L358 29L582 111L754 51L749 248L403 330Z"/>
+  <path fill="#c4e5c9" d="M-5-5H65L36 123L-9 119ZM-22 282L79 292L42 401H-14ZM164 175L113 115L206 126L199 183ZM382 214L434 144L464 201L440 231ZM473 343L552 317L594 343L568 403H467ZM709 33L707 105L652 127L653 91ZM372 6L375-8H475L442 56ZM152 226L247 236L212 254L200 287L109 271Z"/>
+  <path fill="#b9e0c1" d="M597-5H741V55L666 28L669 44L606 56L582 17ZM241 389L289 341L335 349L271 403ZM545 166L637 135L618 206L529 198ZM-8 165L42 167L15 215L-8 224ZM340 83L363 137L321 126L327 88Z"/>
+  <path fill="none" stroke="#b6dcd1" stroke-linecap="round" stroke-width="7" d="M716-15Q624 49 687 95T668 181Q621 208 657 276T621 408M-12 321Q37 329 11 374T21 428"/>
+  <use xlink:href="#routes" fill="none" stroke="#cee1d4" stroke-width="12" />
+  <use xlink:href="#routes" fill="none" stroke="#fff" stroke-width="8" />
+  <path fill="none" stroke="#a4d4b5" stroke-width="3" d="M-14-28L375 421M-30 9C118 52 243-13 353 29S584 152 773 45"/>
+  <g fill="#a4d4b5" stroke="white" stroke-width="5">
+    <circle cx="128" cy="136" r="8"/><circle cx="452" cy="65" r="8"/><circle cx="319" cy="322" r="8"/>
+  </g>
+</svg>
