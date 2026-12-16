@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#0a342e">
-  <meta name="description" content="Learn to drive with Ezy Keys Driving School in Melbourne’s south-east. Find your suburb, compare automatic lesson options and enquire about a lesson.">
+  <meta name="theme-color" content="#007f73">
+  <meta name="description" content="Learn to drive with Ezy Keys Driving School in Melbourne’s south-east. Compare automatic lesson options and enquire about a lesson.">
   <title>Ezy Keys Driving School | Automatic lessons in Melbourne’s south-east</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/design.css">
-  <script defer src="assets/interaction.js"></script>
+  <link rel="stylesheet" href="assets/design.css?v=10">
+  <link rel="stylesheet" href="assets/v2-revisions.css?v=10">
+  <script defer src="assets/interaction.js?v=10-5"></script>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -64,11 +65,9 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#passed-students" title="Ezy Keys Driving School home">
-        <span class="brand-tiles"><img alt="" width="460" height="256" src="assets/brand.webp"></span>
-        <span class="wordmark">Ezy <span>Keys</span> <small>Driving School</small></span>
+        <span class="client-logo"><img alt="Ezy Keys Driving School" width="800" height="800" src="assets/ezy-keys-client-logo.webp"></span>
       </a>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#suburbs">Suburbs</a>
         <a href="#method">Our method</a>
         <a href="#proof">Our students</a>
         <a href="#reviews">Reviews</a>
@@ -80,12 +79,32 @@
     </div>
   </header>
   <main id="main">
-    <section id="passed-students" class="hero five-hero" aria-labelledby="heroTitle">
-      <link rel="stylesheet" href="assets/hero-cards.css">
-      <script src="assets/hero-cards.js" defer></script>
-      <div class="wrap hero-inner">
-        <div class="hero-text">
-          <div id="heroProofStack" class="social">
+    <section id="passed-students" class="hero revised-hero" aria-labelledby="heroTitle">
+      <div class="wrap revised-hero-inner">
+        <h1 id="heroTitle">Become a safe, <br>independent <br><em>driver for life.</em></h1>
+        <div id="heroTilesRow" role="group" aria-label="Five Ezy Keys students who passed their driving tests">
+            <div class="hero-card" data-graduate="1">
+              <img src="assets/graduates/hero-1.webp" width="570" height="760" alt="A graduate in black holding a certificate beside the white training car" decoding="async">
+              <strong class="hero-pass" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg><b>Passed</b></strong>
+            </div>
+            <div class="hero-card" data-graduate="2">
+              <img src="assets/graduates/hero-2.webp" width="570" height="760" alt="A graduate in a blue shirt and light jacket holding a certificate at VicRoads" decoding="async">
+              <strong class="hero-pass" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg><b>Passed</b></strong>
+            </div>
+            <div class="hero-card" data-graduate="3">
+              <img src="assets/graduates/hero-3.webp" width="760" height="570" alt="A graduate holding a certificate beside the rear of the white training car" fetchpriority="high">
+              <strong class="hero-pass" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg><b>Passed</b></strong>
+            </div>
+            <div class="hero-card" data-graduate="4">
+              <img src="assets/graduates/hero-4.webp" width="760" height="570" alt="A graduate holding a green P plate in front of the white hatchback" decoding="async">
+              <strong class="hero-pass" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg><b>Passed</b></strong>
+            </div>
+            <div class="hero-card" data-graduate="5">
+              <img src="assets/graduates/hero-5.webp" width="760" height="570" alt="A graduate in a red and blue top holding a green P plate beside the car" decoding="async">
+              <strong class="hero-pass" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg><b>Passed</b></strong>
+            </div>
+          </div>
+        <div id="heroProofStack" class="social">
             <a id="heroGoogleBadge" href="#reviews" aria-label="5.0 on Google. Read student reviews.">
               <i class="google-disc"><svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"></path>
@@ -97,46 +116,7 @@
               <span><strong>5.0</strong> on Google</span>
             </a>
           </div>
-          <h1 id="heroTitle">Become a safe, <br>independent <br><em>driver for life.</em></h1>
-          <p>Automatic driving lessons in Melbourne’s <span class="unbroken">south-east,</span> from your first drive to your VicRoads test.</p>
-          <div class="hero-actions">
-            <a class="button bright" href="#book"><svg class="icon" aria-hidden="true" focusable="false"><use href="#calendar"/></svg> Book a lesson</a>
-            <a class="button outline" href="#pricing">View pricing</a>
-          </div>
-        </div>
-        <div class="graduates">
-          <svg class="hero-road" viewBox="0 0 600 260" aria-hidden="true" preserveAspectRatio="none">
-            <path d="M-15 25C135 25 245 330 615 146" fill="none" stroke="#11453c" stroke-width="69"/>
-            <path d="M-15 25C135 25 245 330 615 146" fill="none" stroke="#a6e6c7" opacity=".77" stroke-width="2" stroke-dasharray="11 11" vector-effect="non-scaling-stroke"/>
-          </svg>
-          <div id="heroTilesRow" role="group" aria-label="Five Ezy Keys students who passed their driving tests">
-            <button type="button" class="hero-card" data-graduate="1" aria-haspopup="dialog" aria-label="Passed. Open photo 1 of 5. A graduate celebrating with his certificate beside the white training car.">
-              <img src="assets/student-1.webp" width="720" height="960" alt="A graduate celebrating with his certificate beside the white training car" decoding="async">
-              <strong class="hero-pass" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg><b>Passed</b></strong>
-              <svg class="icon card-expand" aria-hidden="true" focusable="false"><use href="#expand"/></svg>
-            </button>
-            <button type="button" class="hero-card" data-graduate="2" aria-haspopup="dialog" aria-label="Passed. Open photo 2 of 5. A graduate holding her certificate by the parked training car.">
-              <img src="assets/student-2.webp" width="800" height="600" alt="A graduate holding her certificate by the parked training car" decoding="async">
-              <strong class="hero-pass" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg><b>Passed</b></strong>
-              <svg class="icon card-expand" aria-hidden="true" focusable="false"><use href="#expand"/></svg>
-            </button>
-            <button type="button" class="hero-card" data-graduate="3" aria-haspopup="dialog" aria-label="Passed. Open photo 3 of 5. A graduate in a yellow jumper with a green P plate and a certificate.">
-              <img src="assets/student-3.webp" width="720" height="960" alt="A graduate in a yellow jumper with a green P plate and a certificate" fetchpriority="high">
-              <strong class="hero-pass" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg><b>Passed</b></strong>
-              <svg class="icon card-expand" aria-hidden="true" focusable="false"><use href="#expand"/></svg>
-            </button>
-            <button type="button" class="hero-card" data-graduate="4" aria-haspopup="dialog" aria-label="Passed. Open photo 4 of 5. A graduate celebrating outside the drive test centre.">
-              <img src="assets/student-4.webp" width="800" height="794" alt="A graduate celebrating outside the drive test centre" decoding="async">
-              <strong class="hero-pass" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg><b>Passed</b></strong>
-              <svg class="icon card-expand" aria-hidden="true" focusable="false"><use href="#expand"/></svg>
-            </button>
-            <button type="button" class="hero-card" data-graduate="5" aria-haspopup="dialog" aria-label="Passed. Open photo 5 of 5. A graduate proudly holding up a green P plate.">
-              <img src="assets/student-5.webp" width="800" height="600" alt="A graduate proudly holding up a green P plate" decoding="async">
-              <strong class="hero-pass" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg><b>Passed</b></strong>
-              <svg class="icon card-expand" aria-hidden="true" focusable="false"><use href="#expand"/></svg>
-            </button>
-          </div>
-        </div>
+        <p class="hero-service">Automatic Lessons • Hampton Park, Lynbrook, Lyndhurst, Cranbourne West &amp; Narre Warren South</p>
       </div>
     </section>
     <section id="five-star" class="benefits" aria-label="Why choose Ezy Keys">
@@ -147,46 +127,6 @@
         <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#shield"/></svg><div><strong>WWCC certified</strong><span>10+ years’ experience</span></div></li>
       </ul>
     </section>
-    <section id="suburbs" class="section" aria-labelledby="suburbsTitle">
-      <div class="wrap service-layout">
-        <div class="area-info">
-          <h2 id="suburbsTitle">Find your suburb</h2>
-          <p class="lead">Choose your suburb to see how long your lesson will be and what it costs.</p>
-          <div class="area-control">
-            <label class="sr-only" for="suburbRateSelect">Check your suburb rate</label>
-            <div class="select-wrap has-pin">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg>
-              <select id="suburbRateSelect">
-                <option value="">Select your suburb</option>
-                <option data-zone="extended" value="Berwick">Berwick</option>
-                <option data-zone="extended" value="Clyde North">Clyde North</option>
-                <option data-zone="extended" value="Cranbourne East">Cranbourne East</option>
-                <option data-zone="local" value="Cranbourne West">Cranbourne West</option>
-                <option data-zone="local" value="Hampton Park">Hampton Park</option>
-                <option data-zone="local" value="Lynbrook">Lynbrook</option>
-                <option data-zone="local" value="Lyndhurst">Lyndhurst</option>
-                <option data-zone="local" value="Narre Warren South">Narre Warren South</option>
-              </select>
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#chevron"/></svg>
-            </div>
-            <div id="suburbRateBanner" role="status" aria-atomic="true">
-              <span id="suburbRateText"></span>
-            </div>
-            <a href="#pricing" id="zoneLink" class="text-link">Compare lesson prices</a>
-          </div>
-        </div>
-        <div class="area-map" role="group" aria-label="Select a lesson suburb on the illustrated map. Locations are approximate.">
-          <button type="button" data-suburb="Hampton Park" class="map-place" aria-pressed="false" style="--x:28%;--y:19%"><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg><span>Hampton Park</span></button>
-          <button type="button" data-suburb="Lynbrook" class="map-place" aria-pressed="false" style="--x:20%;--y:40%"><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg><span>Lynbrook</span></button>
-          <button type="button" data-suburb="Lyndhurst" class="map-place" aria-pressed="false" style="--x:16%;--y:64%"><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg><span>Lyndhurst</span></button>
-          <button type="button" data-suburb="Cranbourne West" class="map-place" aria-pressed="false" style="--x:29%;--y:84%"><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg><span>Cranbourne West</span></button>
-          <button type="button" data-suburb="Narre Warren South" class="map-place" aria-pressed="false" style="--x:54%;--y:38%"><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg><span>Narre Warren South</span></button>
-          <button type="button" data-suburb="Berwick" class="map-place" aria-pressed="false" style="--x:78%;--y:16%"><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg><span>Berwick</span></button>
-          <button type="button" data-suburb="Clyde North" class="map-place" aria-pressed="false" style="--x:82%;--y:58%"><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg><span>Clyde North</span></button>
-          <button type="button" data-suburb="Cranbourne East" class="map-place" aria-pressed="false" style="--x:63%;--y:80%"><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg><span>Cranbourne East</span></button>
-        </div>
-      </div>
-    </section>
     <section id="method" class="section" aria-labelledby="methodTitle">
       <div class="wrap method-inner">
         <p class="eyebrow">Our method</p>
@@ -196,12 +136,12 @@
             <path d="M15 42C155-68 319 150 459 40S733 130 895 39" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="10 10" vector-effect="non-scaling-stroke"/>
           </svg>
           <div class="phase">
-            <img src="assets/assess.svg" width="116" height="104" alt="" loading="lazy">
+            <img src="assets/assess-checklist.svg" width="116" height="104" alt="" loading="lazy">
             <h3>Assess</h3>
             <p>Your instructor watches you drive and picks out the skills you need to work on.</p>
           </div>
           <div class="phase">
-            <img src="assets/fix.svg" width="116" height="104" alt="" loading="lazy">
+            <img src="assets/fix-checklist.svg" width="116" height="104" alt="" loading="lazy">
             <h3>Fix</h3>
             <p>Practise the tricky parts together, from changing lanes to busy roundabouts.</p>
           </div>
@@ -218,9 +158,7 @@
       <div class="wrap">
         <div class="gallery-head">
           <div>
-            <p class="eyebrow">Our students</p>
             <h2 id="proofTitle">Look who’s driving solo.</h2>
-            <p class="lead">We miss having these learners in the car. We’re even happier to see them driving on their own.</p>
           </div>
           <div class="controls" aria-label="Gallery controls" role="group">
             <button type="button" class="circle" aria-label="Previous student" data-action="prev"><svg class="icon" aria-hidden="true" focusable="false"><use href="#prev"/></svg></button><button type="button" class="circle" aria-label="Next student" data-action="next"><svg class="icon" aria-hidden="true" focusable="false"><use href="#next"/></svg></button>
@@ -228,39 +166,34 @@
         </div>
         <div id="proofGalleryGrid" class="gallery" aria-label="Student photos" role="group">
           <article class="student-3">
-            <button type="button" class="show-photo" aria-haspopup="dialog" aria-label="Passed. View student photo 1 of 5">
-              <img decoding="async" src="assets/student-3.webp" alt="A graduate in a yellow jumper with a green P plate and a certificate" width="400" height="480" loading="lazy">
+            <div class="show-photo static-photo">
+              <img decoding="async" src="assets/graduates/solo-1.webp" alt="A graduate holding a green P plate next to a white training car in a marked bay" width="1040" height="780" loading="lazy">
               <span class="passed-stamp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Passed</span>
-              <span class="zoom"><svg class="icon" aria-hidden="true" focusable="false"><use href="#expand"/></svg></span>
-            </button>
+            </div>
           </article>
           <article class="student-1">
-            <button type="button" class="show-photo" aria-haspopup="dialog" aria-label="Passed. View student photo 2 of 5">
-              <img decoding="async" src="assets/student-1.webp" alt="A graduate celebrating with his certificate beside the white training car" width="400" height="480" loading="lazy">
+            <div class="show-photo static-photo">
+              <img decoding="async" src="assets/graduates/solo-2.webp" alt="A graduate in a dark T-shirt holding a certificate in front of the VicRoads wall" width="780" height="1040" loading="lazy">
               <span class="passed-stamp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Passed</span>
-              <span class="zoom"><svg class="icon" aria-hidden="true" focusable="false"><use href="#expand"/></svg></span>
-            </button>
+            </div>
           </article>
           <article class="student-5">
-            <button type="button" class="show-photo" aria-haspopup="dialog" aria-label="Passed. View student photo 3 of 5">
-              <img decoding="async" src="assets/student-5.webp" alt="A graduate proudly holding up a green P plate" width="400" height="480" loading="lazy">
+            <div class="show-photo static-photo">
+              <img decoding="async" src="assets/graduates/solo-3.webp" alt="A graduate holding a red P plate beside a white car under a cloudy sky" width="780" height="1040" loading="lazy">
               <span class="passed-stamp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Passed</span>
-              <span class="zoom"><svg class="icon" aria-hidden="true" focusable="false"><use href="#expand"/></svg></span>
-            </button>
+            </div>
           </article>
           <article class="student-2">
-            <button type="button" class="show-photo" aria-haspopup="dialog" aria-label="Passed. View student photo 4 of 5">
-              <img decoding="async" src="assets/student-2.webp" alt="A graduate holding her certificate by the parked training car" width="400" height="480" loading="lazy">
+            <div class="show-photo static-photo">
+              <img decoding="async" src="assets/graduates/solo-4.webp" alt="A graduate in a light T-shirt holding a certificate at VicRoads" width="780" height="1040" loading="lazy">
               <span class="passed-stamp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Passed</span>
-              <span class="zoom"><svg class="icon" aria-hidden="true" focusable="false"><use href="#expand"/></svg></span>
-            </button>
+            </div>
           </article>
           <article class="student-4">
-            <button type="button" class="show-photo" aria-haspopup="dialog" aria-label="Passed. View student photo 5 of 5">
-              <img decoding="async" src="assets/student-4.webp" alt="A graduate celebrating outside the drive test centre" width="400" height="480" loading="lazy">
+            <div class="show-photo static-photo">
+              <img decoding="async" src="assets/graduates/solo-5.webp" alt="A graduate holding a green P plate to the left of the white hatchback" width="1040" height="780" loading="lazy">
               <span class="passed-stamp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Passed</span>
-              <span class="zoom"><svg class="icon" aria-hidden="true" focusable="false"><use href="#expand"/></svg></span>
-            </button>
+            </div>
           </article>
         </div>
       </div>
@@ -269,71 +202,78 @@
       <div class="wrap">
         <div class="review-head">
           <h2 id="reviewTitle">What students say</h2>
-          <div class="review-rating"><svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <a class="review-rating" href="https://www.google.com/maps/search/?api=1&amp;query=Ezy+Keys+Driving+School&amp;query_place_id=ChIJJcD9CKxD0WoRPQdKG_aLUF8" target="_blank" rel="noopener noreferrer" aria-label="5.0 out of 5 on Google, 203 reviews"><svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"></path>
               <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"></path>
               <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"></path>
               <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"></path>
-            </svg> <strong>5.0</strong> <span class="stars" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#star"/></svg></span><span class="sr-only"> out of 5 on Google</span></div>
+            </svg> <strong>5.0</strong> <span class="stars" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#star"/></svg></span><span class="review-total">(203 reviews)</span></a>
         </div>
-        <div id="original-review-cards" class="review-grid">
+        <div id="original-review-cards" class="review-grid review-carousel" tabindex="0" aria-label="Student reviews. Swipe or use the arrow buttons.">
           <figure>
             <span class="quotation" aria-hidden="true">“</span>
-            <span class="sr-only">5 out of 5 stars</span>
-            <blockquote>The Assess, Fix, Pass system made everything click. My instructor spotted my exact weak habits in Lesson 1, took zero shortcuts, and I passed first go at Pakenham VicRoads.</blockquote>
-            <figcaption><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg> Hampton Park</figcaption>
+            <blockquote>Thank you Sanjeev. My daughter Ivana had great experience driving with you and was so excited and happy to pass her driving test today.</blockquote>
           </figure>
           <figure>
             <span class="quotation" aria-hidden="true">“</span>
-            <span class="sr-only">5 out of 5 stars</span>
-            <blockquote>Calm, structured instruction on real Melbourne arterials and multi-lane roundabouts. My teenager passed first go at Dandenong VicRoads and actually drives safely solo.</blockquote>
-            <figcaption><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg> Lynbrook</figcaption>
+            <blockquote>Sanjay was amazingly patient with overthinking and second guessing myself… he made it a super calm environment to enable me to think and react comfortably.<br><br>You’re a gem Sanjay!</blockquote>
+            <figcaption>Tania NWS</figcaption>
           </figure>
           <figure>
             <span class="quotation" aria-hidden="true">“</span>
-            <span class="sr-only">5 out of 5 stars</span>
-            <blockquote>Pay-as-you-go with the same calm instructor every lesson. No pushy package lock-ins—just genuine real-world training that had me ready for Frankston VicRoads.</blockquote>
-            <figcaption><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg> Cranbourne West</figcaption>
+            <blockquote>Sanjeev made it possible for me to passed my driving test even though i don’t have complete 120 hours. He can get along with you easily but at the same time teaches you the right things. He knows Gen Z slang now :)</blockquote>
           </figure>
         </div>
-        <p class="note">Sample reviews for this preview. The wording hasn’t been verified.</p>
+        <div class="review-controls" role="group" aria-label="Review slider controls">
+          <button type="button" class="circle" id="reviewPrev" aria-label="Previous review" aria-controls="original-review-cards"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
+          <span id="reviewPosition" aria-live="polite">1 of 3</span>
+          <button type="button" class="circle" id="reviewNext" aria-label="Next review" aria-controls="original-review-cards"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
       </div>
     </section>
     <section id="pricing" class="section" aria-labelledby="pricingTitle">
       <div class="wrap">
         <div class="pricing-head">
-          <h2 id="pricingTitle">Pay as you go</h2>
+          <h2 id="pricingTitle">Pay as you go <span class="lock-in-line">Zero Upfront Lock-In.</span></h2>
           <p class="lead">Book one lesson at a time with no upfront commitment.</p>
-          <a href="#suburbs" class="text-link" id="zoneChoice"><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg><span>Check your lesson zone</span></a>
+
+        </div>
+        <div class="suburb-finder">
+          <div>
+            <h3 id="finderTitle">Find your suburb</h3>
+            <p id="finderRate" role="status">See which lesson applies in your area.</p>
+          </div>
+          <div class="select-wrap">
+            <select id="pricingSuburb" aria-labelledby="finderTitle">
+                  <option value="">Select your suburb</option>
+                <option value="Berwick">Berwick</option>
+                <option value="Clyde North">Clyde North</option>
+                <option value="Cranbourne East">Cranbourne East</option>
+                <option value="Cranbourne West">Cranbourne West</option>
+                <option value="Hampton Park">Hampton Park</option>
+                <option value="Lynbrook">Lynbrook</option>
+                <option value="Lyndhurst">Lyndhurst</option>
+                <option value="Narre Warren South">Narre Warren South</option>
+                </select>
+            <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+          </div>
         </div>
         <div class="pricing-grid">
           <article id="cardLocal" class="plan" data-zone="local">
             <div class="plan-meta">
-              <span class="plan-zone">Local zone</span><span class="plan-match" id="badgeLocal" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Your zone</span>
+              <span class="plan-match" id="badgeLocal" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Your zone</span>
             </div>
             <h3>1-hour lesson</h3>
             <p class="price"><strong>$69</strong> <span>per lesson</span></p>
-            <p class="plan-areas">Hampton Park, Lynbrook, Lyndhurst, Cranbourne West and Narre Warren South.</p>
-            <ul>
-              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Pay as you go, with no lock-in</li>
-              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> 2025 Toyota Yaris Cross Hybrid</li>
-              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Three-step driving coaching</li>
-            </ul>
-            <button class="button select-plan-btn" type="button" data-plan="1-hour lesson ($69)">Book a local lesson</button>
+            <button class="button select-plan-btn" type="button" data-plan="1-hour lesson ($69)" aria-label="Book a local lesson"><span class="plan-long">Book a local lesson</span><span class="plan-short" aria-hidden="true">Book</span></button>
           </article>
           <article id="cardExtended" class="plan" data-zone="extended">
             <div class="plan-meta">
-              <span class="plan-zone">Extended zone</span><span class="plan-match" id="badgeExtended" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Your zone</span>
+              <span class="plan-match" id="badgeExtended" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Your zone</span>
             </div>
             <h3>90-minute lesson</h3>
             <p class="price"><strong>$105</strong> <span>$70 per hour</span></p>
-            <p class="plan-areas">Berwick, Clyde North and Cranbourne East.</p>
-            <ul>
-              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Extra time in traffic and at intersections</li>
-              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Pay as you go, with no lock-in</li>
-              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> 2025 Toyota Yaris Cross Hybrid</li>
-            </ul>
-            <button class="button select-plan-btn" type="button" data-plan="90-minute lesson ($105)">Book a 90-minute lesson</button>
+            <button class="button select-plan-btn" type="button" data-plan="90-minute lesson ($105)" aria-label="Book a 90-minute lesson"><span class="plan-long">Book a 90-minute lesson</span><span class="plan-short" aria-hidden="true">Book</span></button>
           </article>
           <article id="cardTest" class="plan" data-zone="test">
             <div class="plan-meta">
@@ -341,13 +281,7 @@
             </div>
             <h3>VicRoads drive test</h3>
             <p class="price"><strong>$220</strong> <span>per package</span></p>
-            <p class="plan-areas">VicRoads test centres in Pakenham, Frankston and Dandenong.</p>
-            <ul>
-              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> 45–60 minute warm-up lesson</li>
-              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Dual-control 2025 Yaris Cross hire</li>
-              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#check"/></svg> Guidance through your test-day routine</li>
-            </ul>
-            <button class="button select-plan-btn" type="button" data-plan="VicRoads test package ($220)">Book a test package</button>
+            <button class="button select-plan-btn" type="button" data-plan="VicRoads test package ($220)" aria-label="Book a test package"><span class="plan-long">Book a test package</span><span class="plan-short" aria-hidden="true">Book</span></button>
           </article>
         </div>
         <p class="note">These are preview rates. Please confirm current prices with Ezy Keys when you enquire.</p>
@@ -357,11 +291,11 @@
       <div class="wrap book-inner">
         <div class="book-info">
           <h2 id="bookTitle">Ready to <br><em>drive solo?</em></h2>
-          <p class="lead">Fill in three details, then review your message before sending it on WhatsApp.</p>
+          <p class="lead">To make a real enquiry, call Ezy Keys. The form here is a preview only.</p>
           <a class="book-phone" href="tel:0417545545"><svg class="icon" aria-hidden="true" focusable="false"><use href="#phone"/></svg> 0417 545 545</a>
         </div>
         <div class="booking-box" id="enquiry">
-          <form id="bookingForm" autocomplete="on" method="dialog">
+          <form id="bookingForm" autocomplete="on" method="post" data-enquiry-endpoint="">
             <h3>Enquire about a lesson</h3>
             <div class="selection" id="planSelection" hidden>
               <span id="selectedPlanNote"></span>
@@ -370,7 +304,7 @@
             <div class="field">
               <label for="bookingSuburb">Suburb</label>
               <div class="select-wrap">
-                <select id="bookingSuburb" autocomplete="address-level2" required>
+                <select name="suburb" id="bookingSuburb" autocomplete="address-level2" required>
                   <option value="">Select your suburb</option>
                 <option value="Berwick">Berwick</option>
                 <option value="Clyde North">Clyde North</option>
@@ -387,22 +321,20 @@
             </div>
             <div class="field">
               <label for="bookingName">Your name</label>
-              <input type="text" id="bookingName" autocomplete="given-name" placeholder="First name" maxlength="80" required>
+              <input type="text" id="bookingName" name="name" autocomplete="given-name" placeholder="First name" maxlength="80" required>
             </div>
             <div class="field">
               <label for="bookingPhone">Mobile number</label>
-              <input type="tel" id="bookingPhone" autocomplete="tel" inputmode="tel" placeholder="04XX XXX XXX" maxlength="26" required>
+              <input type="tel" id="bookingPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="04XX XXX XXX" maxlength="26" required>
             </div>
-            <button class="button dark" type="submit">Review enquiry</button>
-            <p class="note">No payment required. Your details stay here until you open WhatsApp.</p>
+            <div class="enquiry-trap" aria-hidden="true"><label>Leave blank <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+            <button class="button dark" type="submit" id="submitEnquiry">Submit enquiry</button>
+            <p id="submitStatus" class="note" role="status">Preview only. This form does not send an email.</p>
           </form>
           <div id="bookingConfirmation" hidden>
-            <h3 tabindex="-1">Review your enquiry</h3>
-            <p id="confirmationSummary"></p>
-            <p class="draft-note">Nothing has been sent. Open your draft in WhatsApp to send it to Ezy Keys.</p>
-            <a class="button dark" id="whatsappDraft" href="https://wa.me/61417545545" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#message"/></svg> Open WhatsApp draft</a>
-            <button type="button" class="text-link" id="resetBookingBtn">Edit details</button>
-            <a class="text-link confirmation-phone" href="tel:0417545545">Call 0417 545 545</a>
+            <h3 tabindex="-1">Enquiry submitted</h3>
+            <p>Ezy Keys will contact you about your lesson.</p>
+            <button type="button" class="text-link" id="resetBookingBtn">Send another enquiry</button>
           </div>
           <noscript>Please enable JavaScript to prepare a message or call us on <a href="tel:0417545545">0417 545 545</a>.</noscript>
         </div>
@@ -412,8 +344,7 @@
   <footer>
     <div class="wrap footer-inner">
       <a class="brand" href="#passed-students" title="Ezy Keys Driving School home">
-        <span class="brand-tiles"><img alt="" width="460" height="256" src="assets/brand.webp"></span>
-        <span class="wordmark">Ezy <span>Keys</span> <small>Driving School</small></span>
+        <span class="client-logo"><img alt="Ezy Keys Driving School" width="800" height="800" src="assets/ezy-keys-client-logo.webp"></span>
       </a>
       <p>Helping drivers find their independence<br>in Melbourne’s south-east.</p>
       <div>
@@ -446,15 +377,6 @@
         </li>
       </ol>
       <a class="button dark" id="modalBookCta" href="#book"><svg class="icon" aria-hidden="true" focusable="false"><use href="#calendar"/></svg> Book an assessment lesson</a>
-    </div>
-  </dialog>
-  <dialog id="photoModal" aria-label="Student gallery">
-    <div class="lightbox">
-      <button class="circle close" type="button" aria-label="Close student gallery" autofocus><svg class="icon" aria-hidden="true" focusable="false"><use href="#close"/></svg></button>
-      <img id="largePhoto" alt="" width="800" height="800">
-      <div class="photo-nav">
-        <button type="button" class="circle" aria-label="Previous photo" data-action="prev"><svg class="icon" aria-hidden="true" focusable="false"><use href="#prev"/></svg></button><p aria-live="polite" id="photoStatus"></p><button type="button" class="circle" aria-label="Next photo" data-action="next"><svg class="icon" aria-hidden="true" focusable="false"><use href="#next"/></svg></button>
-      </div>
     </div>
   </dialog>
 </body>

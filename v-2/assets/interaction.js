@@ -14,8 +14,9 @@ const menuToggle = $('.menu-toggle');
 const sections = $$('a:not(.mobile-link)', menu).map(link => [link, $(link.hash)]);
 const mobileNav = matchMedia('(max-width: 56.25rem)');
 const mobileActions = $('.mobile-actions');
-const mainActions = $('.hero-actions');
+const mainActions = $('.revised-hero');
 const bookingSection = $('#book');
+const pricingSection = $('#pricing');
 const mobile = matchMedia('(max-width: 47.5rem)');
 let frame = 0;
 
@@ -52,7 +53,9 @@ function syncPage() {
     if (active && !link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
     if (!active) link.removeAttribute('aria-current');
   });
-  const needsBar = mobile.matches && !menu.classList.contains('open') &&
+  const priceBox = pricingSection.getBoundingClientRect();
+  const pricingVisible = priceBox.top < innerHeight * .45 && priceBox.bottom > top + 60;
+  const needsBar = !pricingVisible && mobile.matches && !menu.classList.contains('open') &&
     mainActions.getBoundingClientRect().bottom < top &&
     bookingSection.getBoundingClientRect().top > innerHeight * .68;
   mobileActions.classList.toggle('visible', needsBar);
@@ -82,61 +85,47 @@ $$('dialog').forEach(dialog => {
 });
 
 const gallery = $('#proofGalleryGrid');
-const photoButtons = $$('.show-photo', gallery);
-const photos = photoButtons.map(el => $('img', el));
-const photoDialog = $('#photoModal');
-const enlarged = $('#largePhoto');
-const prev = $('#proof [data-action="prev"]');
-const next = $('#proof [data-action="next"]');
-let photoIndex = 0;
-function moveGallery(direction) {
-  const distance = photoButtons[1].offsetLeft - photoButtons[0].offsetLeft;
-  gallery.scrollBy({left: direction * distance});
+function trackSlider(track, prev, next, position) {
+  const cards = Array.from(track.children);
+  const offset = index => cards[index].offsetLeft - cards[0].offsetLeft;
+  function current() {
+    return cards.reduce((best, _, i) => Math.abs(offset(i) - track.scrollLeft) < Math.abs(offset(best) - track.scrollLeft) ? i : best, 0);
+  }
+  function move(direction) {
+    const i = current();
+    track.scrollTo({left:offset(Math.max(0, Math.min(cards.length - 1, i + direction)))});
+  }
+  function sync() {
+    const end = track.scrollWidth - track.clientWidth;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= end - 2;
+    if (position) {
+      const first = current() + 1;
+      const visible = Math.max(1, Math.round(track.clientWidth / cards[0].getBoundingClientRect().width));
+      const last = Math.min(cards.length, first + visible - 1);
+      position.textContent = (first === last ? first : first + '–' + last) + ' of ' + cards.length;
+    }
+    else prev.parentElement.hidden = end <= 2;
+  }
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  track.addEventListener('scroll', sync, {passive:true});
+  new ResizeObserver(sync).observe(track);
+  sync();
 }
-function syncGallery() {
-  const end = gallery.scrollWidth - gallery.clientWidth;
-  prev.disabled = gallery.scrollLeft <= 2;
-  next.disabled = gallery.scrollLeft >= end - 2;
-  $('.controls').hidden = end <= 2;
-}
-prev.addEventListener('click', () => moveGallery(-1));
-next.addEventListener('click', () => moveGallery(1));
-gallery.addEventListener('scroll', syncGallery, {passive:true});
-new ResizeObserver(syncGallery).observe(gallery);
-syncGallery();
+trackSlider(gallery, $('#proof [data-action="prev"]'), $('#proof [data-action="next"]'));
+trackSlider($('#original-review-cards'), $('#reviewPrev'), $('#reviewNext'), $('#reviewPosition'));
 
-function showPhoto(index) {
-  photoIndex = (index + photos.length) % photos.length;
-  const img = photos[photoIndex];
-  enlarged.alt = img.alt;
-  enlarged.src = img.src;
-  $('#photoStatus').textContent = 'Photo ' + (photoIndex + 1) + ' of ' + photos.length;
-  if (!photoDialog.open) openDialog(photoDialog, photoButtons[photoIndex]);
-}
-photoButtons.forEach((button, index) => button.addEventListener('click', () => showPhoto(index)));
-$('[data-action="prev"]', photoDialog).addEventListener('click', () => showPhoto(photoIndex - 1));
-$('[data-action="next"]', photoDialog).addEventListener('click', () => showPhoto(photoIndex + 1));
-photoDialog.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
-  if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);
-});
-let touchStart;
-enlarged.addEventListener('touchstart', event => {
-  touchStart = event.touches.length === 1 ? event.touches[0] : null;
-}, {passive: true});
-enlarged.addEventListener('touchend', event => {
-  if (!touchStart) return;
-  const dx = touchStart.clientX - event.changedTouches[0].clientX;
-  const dy = touchStart.clientY - event.changedTouches[0].clientY;
-  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.6) showPhoto(photoIndex + Math.sign(dx));
-  touchStart = null;
-}, {passive: true});
-
-
-// The suburb picker, map, price cards and enquiry share one zone selection.
-const picker = $('#suburbRateSelect');
+// The enquiry suburb identifies the matching plan.
 const bookingArea = $('#bookingSuburb');
-const pins = $$('.map-place');
+const pricingArea = $('#pricingSuburb');
+const finderRate = $('#finderRate');
+const extendedAreas = new Set(['Berwick', 'Clyde North', 'Cranbourne East']);
 const zonePlans = {
   local: {card: $('#cardLocal'), zoneName: 'Local zone', duration: '60 minutes'},
   extended: {card: $('#cardExtended'), zoneName: 'Extended zone', duration: '90 minutes'}
@@ -149,22 +138,20 @@ const nameInput = $('#bookingName');
 const phoneInput = $('#bookingPhone');
 const planSelection = $('#planSelection');
 const confirmation = $('#bookingConfirmation');
-const message = $('#confirmationSummary');
-const draft = $('#whatsappDraft');
-const recipient = draft.href;
+const submitStatus = $('#submitStatus');
+const submitButton = $('#submitEnquiry');
+const emailEndpoint = form.dataset.enquiryEndpoint.trim();
+if (emailEndpoint) submitStatus.textContent = 'Your details are sent to Ezy Keys so they can reply.';
 const statusLine = $('#bookingStatus');
-const areaRate = $('#suburbRateText');
-const areaLink = $('#zoneLink');
 let selected = null;
 
 function editEnquiry() {
   show(form);
   hide(confirmation);
-  draft.href = recipient;
-  message.textContent = '';
+  if (emailEndpoint) submitStatus.textContent = 'Your details are sent to Ezy Keys so they can reply.';
 }
 function currentZone() {
-  return picker.selectedOptions[0]?.dataset.zone;
+  return bookingArea.value ? (extendedAreas.has(bookingArea.value) ? 'extended' : 'local') : undefined;
 }
 function syncPlan() {
   const zone = currentZone();
@@ -196,25 +183,15 @@ function syncPlan() {
 }
 function setSuburb(value) {
   if (!confirmation.hidden) editEnquiry();
-  picker.value = value;
   bookingArea.value = value;
+  pricingArea.value = value;
   const zone = currentZone();
   const rate = zonePlans[zone];
-  pins.forEach(pin => pin.setAttribute('aria-pressed', String(pin.dataset.suburb === value)));
+  finderRate.textContent = rate ? rate.zoneName + ' · ' + rate.duration + ' · ' + rate.price + ' preview rate' : 'See which lesson applies in your area.';
   for (const [key, plan] of Object.entries(zonePlans)) {
     plan.card.classList.toggle('matched', key === zone);
     $('.plan-match', plan.card).hidden = key !== zone;
   }
-  areaRate.replaceChildren();
-  if (rate) {
-    areaRate.append(rate.zoneName + ' · ' + rate.duration + ' · ' + rate.price);
-    const note = document.createElement('small');
-    note.textContent = 'Preview rate. Please confirm the current price with Ezy Keys.';
-    areaRate.append(note);
-  }
-  areaLink.textContent = rate ? 'View ' + rate.zoneName.toLowerCase() + ' pricing' : 'Compare lesson prices';
-  areaLink.href = rate ? '#' + rate.card.id : '#pricing';
-  $('#zoneChoice span').textContent = rate ? value + ' · Change suburb' : 'Check your lesson zone';
   syncPlan();
 }
 function choose(card) {
@@ -222,8 +199,7 @@ function choose(card) {
   selected = card ? {zone: card.dataset.zone, label: $('[data-plan]', card).dataset.plan} : null;
   syncPlan();
 }
-picker.addEventListener('change', () => setSuburb(picker.value));
-pins.forEach(pin => pin.addEventListener('click', () => setSuburb(pin.dataset.suburb)));
+pricingArea.addEventListener('change', () => setSuburb(pricingArea.value));
 bookingArea.addEventListener('change', () => setSuburb(bookingArea.value));
 bookingArea.setAttribute('aria-describedby','bookingStatus');
 $('#clearPlan').addEventListener('click', () => {
@@ -239,32 +215,53 @@ $$('[data-plan]').forEach(button => {
     }
   });
 });
-setSuburb(picker.value || bookingArea.value);
+setSuburb(bookingArea.value);
 addEventListener('pageshow', event => {
-  if (event.persisted || picker.value !== bookingArea.value) setSuburb(bookingArea.value || picker.value);
+  if (event.persisted) setSuburb(bookingArea.value);
 });
 
-// All details stay in this page until the visitor explicitly opens WhatsApp.
+// Send only after an email endpoint has been configured. Never claim success on a failed request.
 nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
 phoneInput.addEventListener('input', () => phoneInput.setCustomValidity(''));
-form.addEventListener('submit', event => {
+let sending = false;
+form.addEventListener('submit', async event => {
   event.preventDefault();
   const name = nameInput.value.trim();
   const phone = phoneInput.value.trim();
   const digits = phone.replace(/[\s().-]/g, '');
   nameInput.setCustomValidity(name ? '' : 'Please enter your name.');
   phoneInput.setCustomValidity(/^\+?\d{8,15}$/.test(digits) ? '' : 'Enter your mobile number, including the area or country code if needed.');
-  if (!form.reportValidity()) return;
-  const request = selected ? 'I’m interested in the ' + selected.label + '. Could you confirm the price and availability?' : 'Could you tell me your current lesson prices and availability?';
-  message.textContent = 'Hi Ezy Keys, I’m ' + name + ' from ' + bookingArea.value + '. ' + request + ' My mobile number is ' + phone + '.';
-  draft.href = recipient + '?text=' + encodeURIComponent(message.textContent);
-  hide(form);
-  show(confirmation);
-  $('h3', confirmation).focus({preventScroll:true});
-  $('#enquiry').scrollIntoView({block: mobile.matches ? 'start' : 'nearest'});
+  if (!form.reportValidity() || sending) return;
+  if (!emailEndpoint) {
+    submitStatus.textContent = 'Email delivery isn’t connected in this preview. Nothing was sent.';
+    return;
+  }
+  sending = true;
+  submitButton.disabled = true;
+  submitButton.textContent = 'Submitting…';
+  submitStatus.textContent = 'Submitting your enquiry…';
+  const fields = new FormData(form);
+  fields.set('name', name);
+  fields.set('phone', phone);
+  fields.set('lesson', selected?.label || 'General lesson enquiry');
+  try {
+    const response = await fetch(emailEndpoint, {method:'POST', headers:{'Accept':'application/json'}, body:new URLSearchParams(fields), redirect:'error',signal:AbortSignal.timeout(12000)});
+    const result = await response.json();
+    if (!response.ok || result.ok !== true) throw new Error('Provider did not confirm acceptance');
+    hide(form);
+    show(confirmation);
+    $('h3', confirmation).focus({preventScroll:true});
+  } catch {
+    submitStatus.textContent = 'The enquiry could not be confirmed. Try again or call 0417 545 545.';
+  } finally {
+    sending = false;
+    submitButton.disabled = false;
+    submitButton.textContent = 'Submit enquiry';
+  }
 });
 $('#resetBookingBtn').addEventListener('click', () => {
-  editEnquiry();
+  form.reset();
+  choose(null);
+  setSuburb(bookingArea.value);
   nameInput.focus({preventScroll:true});
-  $('#enquiry').scrollIntoView({block: mobile.matches ? 'start' : 'nearest'});
 });

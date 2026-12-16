@@ -9,8 +9,10 @@
 :root {
   --pine:#0a342e;
   --forest:#082d2a;
-  --teal:#00684e;
-  --leaf:#0b805f;
+  --brand-green:#007f73; /* Live Ezy Keys primary teal */
+  --brand-green-hover:#00675d;
+  --teal:var(--brand-green);
+  --leaf:var(--brand-green);
   --mint:#a6e6c7;
   --light:#e2f3e7;
   --pale:#f3f9f4;
@@ -59,7 +61,7 @@ h2 em{font-style:normal;color:var(--teal)}
 .button,.circle{border-radius:99rem;border:1px solid transparent;transition:background .22s,color .22s,border-color .22s,transform .22s var(--ease)}
 .button{font-size:1rem;padding:.9rem 1.65rem;min-height:3.32rem}
 .button .icon{stroke-width:2}
-.button.dark{color:#fff;background:var(--pine)}
+.button.dark{color:#fff;background:var(--brand-green)}
 .button.bright{background:var(--mint);color:var(--forest)}
 .button.outline{border-color:#ffffffad;color:white}
 .text-link{gap:.4rem;color:var(--teal);text-decoration-line:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
@@ -67,7 +69,7 @@ h2 em{font-style:normal;color:var(--teal)}
 .circle{width:3rem;height:3rem;border-color:#aacabe;background:white;color:var(--pine)}
 .circle:disabled{cursor:default;opacity:.44}
 @media(hover:hover){
-  .button.dark:hover,.circle:not(:disabled):hover{background:var(--teal);border-color:var(--teal);color:white}
+  .button.dark:hover,.circle:not(:disabled):hover{background:var(--brand-green-hover);border-color:var(--brand-green-hover);color:white}
   .button.bright:hover{background:#c2f5d9}
   .button.outline:hover{background:white;color:var(--pine)}
   .button:hover{transform:translateY(-2px)}
@@ -90,7 +92,7 @@ h2 em{font-style:normal;color:var(--teal)}
 .header-phone .icon{width:1.12rem;height:1.12rem;color:var(--mint);stroke-width:2.1}
 .mobile-link,.menu-toggle,.mobile-actions{display:none}
 /* Lead image, curved road edge and students */
-.hero{position:relative;isolation:isolate;background:var(--pine);color:white;overflow:hidden}
+.hero{position:relative;isolation:isolate;background:var(--brand-green);color:white;overflow:hidden}
 .hero-picture{position:absolute;inset:0 0 0 42.4%;z-index:-1;color:var(--pine)}
 .hero-picture>img{height:100%;width:100%;object-fit:cover;object-position:48% 48%}
 .road-edge{position:absolute;left:-1px;top:0;width:30%;height:100%;overflow:visible}
@@ -227,9 +229,9 @@ input::placeholder{color:#627872;opacity:1}
 .plan ul{margin:1.35rem 0 2rem;padding-top:1.5rem;border-top:1px solid var(--line);display:grid;gap:.85rem}
 .plan li{display:flex;align-items:flex-start;gap:.67rem;font-size:1rem;line-height:1.4;letter-spacing:-.01em}
 .plan li .icon{margin-top:.22rem;color:var(--teal)}
-.select-plan-btn{background:var(--pine);color:white;margin-top:auto;width:100%;padding-inline:1rem}
-.select-plan-btn:hover{background:var(--teal)}
-.plan.matched{background:var(--pine);color:#fff;border-color:var(--pine)}
+.select-plan-btn{background:var(--brand-green);color:white;margin-top:auto;width:100%;padding-inline:1rem}
+.select-plan-btn:hover{background:var(--brand-green-hover)}
+.plan.matched{background:var(--brand-green);color:#fff;border-color:var(--brand-green)}
 .plan.matched .plan-zone,.plan.matched .price strong,.plan.matched li .icon{color:var(--mint)}
 .plan.matched h3,.plan.matched .price span,.plan.matched .plan-areas{color:#fff}
 .plan.matched ul{border-color:#ffffff4d}
@@ -245,12 +247,12 @@ input::placeholder{color:#627872;opacity:1}
   }
 }
 /* Enquiry */
-#book{background:var(--pine);color:white;position:relative;isolation:isolate;overflow:hidden}
+#book{background:var(--brand-green);color:white;position:relative;isolation:isolate;overflow:hidden}
 #book::before{content:"";position:absolute;z-index:-1;bottom:-1px;left:-4%;width:77%;height:38%;background:url("bend.svg") left bottom/100% 100% no-repeat;pointer-events:none}
 .book-inner{grid-template-columns:1fr 1fr;gap:clamp(2.75rem,6.5vw,7rem)}
 .book-info{padding-bottom:3rem}
 .book-info h2{font-size:clamp(3.3rem,5vw,4.9rem);line-height:1.04;color:#fff}
-.book-info .lead{color:#dfefe6;max-width:24em;margin-top:1.55rem}
+.book-info .lead{color:#fff;max-width:24em;margin-top:1.55rem}
 .book-phone{display:inline-flex;align-items:center;gap:.75rem;min-height:2.75rem;margin-top:1.35rem;font-size:1.3rem;font-weight:680;letter-spacing:-.01em}
 .book-phone .icon{color:var(--mint)}
 .book-phone:hover,footer a:not(.brand):hover{text-decoration:underline;text-underline-offset:.25em}
