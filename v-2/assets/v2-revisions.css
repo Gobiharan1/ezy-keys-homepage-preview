@@ -184,17 +184,12 @@ img[src$="/solo-4.webp"]{--graduate-focus:51% 58%;--graduate-exposure:1.065;--gr
 img[src$="/solo-5.webp"]{--graduate-focus:0% 50%;--graduate-exposure:1.075;--graduate-contrast:1.015;--graduate-saturation:1.04}
 
 
-/* V2 polish: aligned method steps and legible phone cards. */
-#method .method-inner{max-width:58rem}
-#methodTitle,#method .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
-#methodTitle{font-size:clamp(1.8rem,5.7vw,3.7rem);margin:0}
-#methodTitle>span{display:block;min-width:0;position:relative}
-#methodTitle .method-arrow{position:absolute;left:100%;top:50%;width:clamp(1rem,3vw,1.85rem);height:auto;transform:translate(-50%,-50%);fill:none;stroke:var(--brand-green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#method .phases{margin:clamp(.75rem,2vw,1.35rem) 0 0;max-width:none}
-#method .phase{display:grid;place-items:center;padding:0;min-height:0}
-#method .phase img{position:static;width:clamp(3.65rem,10vw,7.25rem);height:auto;margin:0}
+
+/* Preserve the original method cards; only the heading gains arrows. */
+#methodTitle{display:inline-flex;align-items:center;justify-content:center;gap:clamp(.38rem,2vw,1.35rem);white-space:nowrap}
+#methodTitle .method-arrow{font-size:.65em;line-height:1;color:var(--brand-green);letter-spacing:normal}
 @media(max-width:47.5rem){
-  #method.section,#reviews.section{padding-block:clamp(2rem,7vw,3.5rem)}
+  #reviews.section{padding-block:clamp(2rem,7vw,3.5rem)}
   #reviews .wrap,#pricing .wrap{width:calc(100% - clamp(1.25rem,6vw,2.75rem))}
   #reviews .review-head{display:grid;gap:.65rem;justify-content:stretch}
   #reviews .review-head h2{font-size:clamp(1.95rem,7.3vw,2.75rem);text-wrap:balance}

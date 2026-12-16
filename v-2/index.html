@@ -9,8 +9,8 @@
   <title>Ezy Keys Driving School | Automatic lessons in Melbourne’s south-east</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/design.css?v=10">
-  <link rel="stylesheet" href="assets/v2-revisions.css?v=12">
-  <script defer src="assets/interaction.js?v=11"></script>
+  <link rel="stylesheet" href="assets/v2-revisions.css?v=13">
+  <script defer src="assets/interaction.js?v=13"></script>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -68,7 +68,7 @@
         <span class="client-logo"><img alt="Ezy Keys Driving School" width="800" height="800" src="assets/ezy-keys-client-logo.webp"></span>
       </a>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#method">Assess, Fix, Pass</a>
+        <a href="#method">Our method</a>
         <a href="#proof">Our students</a>
         <a href="#reviews">Reviews</a>
         <a href="#pricing">Pricing</a>
@@ -129,16 +129,29 @@
     </section>
     <section id="method" class="section" aria-labelledby="methodTitle">
       <div class="wrap method-inner">
-        <h2 id="methodTitle" aria-label="Assess, Fix, Pass">
-          <span>Assess<svg class="method-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
-          <span>Fix<svg class="method-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
-          <span><em>Pass</em></span>
-        </h2>
-        <div class="phases" aria-hidden="true">
-          <div class="phase"><img src="assets/assess-checklist.svg" width="116" height="104" alt="" loading="lazy"></div>
-          <div class="phase"><img src="assets/fix-checklist.svg" width="116" height="104" alt="" loading="lazy"></div>
-          <div class="phase"><img src="assets/pass.svg" width="116" height="104" alt="" loading="lazy"></div>
+        <p class="eyebrow">Our method</p>
+        <h2 id="methodTitle" aria-label="Assess, Fix, Pass"><span>Assess</span><span class="method-arrow" aria-hidden="true">→</span><span>Fix</span><span class="method-arrow" aria-hidden="true">→</span><em>Pass</em></h2>
+        <div class="phases">
+          <svg class="route" viewBox="0 0 900 90" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M15 42C155-68 319 150 459 40S733 130 895 39" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="10 10" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="phase">
+            <img src="assets/assess-checklist.svg" width="116" height="104" alt="" loading="lazy">
+            <h3>Assess</h3>
+            <p>Your instructor watches you drive and picks out the skills you need to work on.</p>
+          </div>
+          <div class="phase">
+            <img src="assets/fix-checklist.svg" width="116" height="104" alt="" loading="lazy">
+            <h3>Fix</h3>
+            <p>Practise the tricky parts together, from changing lanes to busy roundabouts.</p>
+          </div>
+          <div class="phase">
+            <img src="assets/pass.svg" width="116" height="104" alt="" loading="lazy">
+            <h3>Pass</h3>
+            <p>Practise independent driving on roads around your test centre.</p>
+          </div>
         </div>
+        <button type="button" class="button dark" id="openMethodModalBtn" aria-haspopup="dialog">How our method works</button>
       </div>
     </section>
     <section id="proof" class="section" aria-labelledby="proofTitle">
@@ -343,5 +356,27 @@
     <a class="button" href="tel:0417545545"><svg class="icon" aria-hidden="true" focusable="false"><use href="#phone"/></svg> Call <span>0417 545 545</span></a>
     <a class="button dark" href="#book"><svg class="icon" aria-hidden="true" focusable="false"><use href="#calendar"/></svg> Book a lesson</a>
   </div>
+  <dialog id="methodModal" aria-labelledby="methodModalTitle">
+    <div class="method-detail">
+      <button type="button" class="circle close" id="closeMethodModalBtn" aria-label="Close method details" autofocus><svg class="icon" aria-hidden="true" focusable="false"><use href="#close"/></svg></button>
+      <p class="eyebrow">Our method</p>
+      <h2 id="methodModalTitle">Three steps to driving solo</h2>
+      <ol>
+        <li>
+          <h3>Assess your driving</h3>
+          <p>Beginners start on quiet streets. If you’ve driven before, your instructor watches you tackle VicRoads tasks to see what needs practice.</p>
+        </li>
+        <li>
+          <h3>Build better habits</h3>
+          <p>Practise lane changes, multi-lane roundabouts and tricky intersections with your instructor in Melbourne traffic.</p>
+        </li>
+        <li>
+          <h3>Prepare for your test</h3>
+          <p>Drive near the Pakenham, Frankston or Dandenong VicRoads test centre so the roads feel familiar on test day.</p>
+        </li>
+      </ol>
+      <a class="button dark" id="modalBookCta" href="#book"><svg class="icon" aria-hidden="true" focusable="false"><use href="#calendar"/></svg> Book an assessment lesson</a>
+    </div>
+  </dialog>
 </body>
 </html>
