@@ -175,9 +175,9 @@ function syncPlan() {
     });
     statusLine.append(switchBtn);
   } else if (rate && !selected) {
-    statusLine.textContent = rate.zoneName + ' · ' + rate.duration + ' · ' + rate.price + ' preview rate';
+    statusLine.textContent = rate.zoneName + ' · ' + rate.duration + ' · ' + rate.price;
   } else if (selected) {
-    statusLine.textContent = 'Preview price. Confirm the current rate when you enquire.';
+    statusLine.textContent = 'Please confirm the current rate when you enquire.';
   }
 }
 function setSuburb(value) {
@@ -186,7 +186,7 @@ function setSuburb(value) {
   pricingArea.value = value;
   const zone = currentZone();
   const rate = zonePlans[zone];
-  finderRate.textContent = rate ? rate.zoneName + ' · ' + rate.duration + ' · ' + rate.price + ' preview rate' : 'See which lesson applies in your area.';
+  finderRate.textContent = rate ? rate.zoneName + ' · ' + rate.duration + ' · ' + rate.price : 'See which lesson applies in your area.';
   for (const [key, plan] of Object.entries(zonePlans)) {
     plan.card.classList.toggle('matched', key === zone);
     $('.plan-match', plan.card).hidden = key !== zone;
