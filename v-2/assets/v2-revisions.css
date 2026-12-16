@@ -216,3 +216,23 @@ img[src$="/solo-5.webp"]{--graduate-focus:0% 50%;--graduate-exposure:1.075;--gra
   #pricing .plan .select-plan-btn{font-size:.875rem;min-height:2.75rem}
   #pricing .note{font-size:.8125rem;line-height:1.35}
 }
+
+/* Give the pricing promise a stronger hierarchy on phones only. */
+@media (max-width: 47.5rem) {
+  #pricing .pricing-head h2 {
+    font-size: clamp(2.125rem, 9vw, 3.25rem);
+  }
+
+  #pricing .lock-in-line {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: .48rem;
+    padding: .36em .6em;
+    border-radius: .4rem;
+    background: #007f73;
+    color: #fff;
+    font-size: clamp(1.1875rem, 5vw, 1.625rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+}
