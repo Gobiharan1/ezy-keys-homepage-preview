@@ -236,3 +236,80 @@ img[src$="/solo-5.webp"]{--graduate-focus:0% 50%;--graduate-exposure:1.075;--gra
     line-height: 1.2;
   }
 }
+
+/* Pricing: a distinct section with equal, roomier cards at every width. */
+#pricing.section {
+  padding-block: clamp(2.2rem, 6vw, 5rem);
+  background: linear-gradient(160deg, #e5f4eb 0%, #f3f9f4 74%);
+  border-block: 1px solid #c7e1d2;
+}
+#pricing .pricing-head {
+  margin-bottom: clamp(1.15rem, 3vw, 2rem);
+}
+#pricing .suburb-finder {
+  background: #fafffc;
+  border-color: #b9d9c9;
+  margin-bottom: clamp(.8rem, 2vw, 1.15rem);
+}
+#pricing .pricing-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+#pricing .pricing-grid .plan {
+  grid-row: auto;
+  min-height: clamp(15.75rem, 24vw, 20rem);
+  border-top: .25rem solid var(--brand-green);
+  background-color: #fff;
+  box-shadow: 0 .3rem 1rem #123c2e0d;
+}
+#pricing .pricing-grid .plan.matched {
+  background-color: var(--brand-green);
+  box-shadow: 0 .45rem 1.25rem #005b4d38;
+}
+#pricing .plan .price {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 56.25rem) {
+  #pricing .pricing-grid .plan {
+    min-height: clamp(12.3rem, 30vw, 15rem);
+    border-radius: clamp(.7rem, 2vw, 1rem);
+    padding-block: clamp(.8rem, 2.3vw, 1.15rem);
+    gap: .55rem;
+  }
+  #pricing .plan h3 {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Shorter mobile testimonials; retain the full quotes on desktop and without JS. */
+#reviews .review-expand,
+#reviews .review-ellipsis { display: none; }
+@media (max-width: 47.5rem) {
+  #reviews.section { padding-block: clamp(1.25rem, 4.5vw, 2rem); }
+  #reviews .review-head { gap: .4rem; }
+  #reviews .review-head h2 { font-size: clamp(1.6rem, 6.2vw, 2.1rem); }
+  #reviews .review-carousel { margin-top: .65rem; }
+  #reviews .review-carousel figure { padding: .8rem .9rem .55rem; }
+  #reviews .review-carousel .quotation { height: 1.1rem; font-size: 3.25rem; }
+  #reviews .review-carousel blockquote { font-size: .875rem; line-height: 1.5; margin-block: .4rem .25rem; }
+  #reviews .review-carousel figcaption { font-size: .825rem; margin-top: .35rem; }
+  #reviews .review-controls { margin-top: .45rem; }
+  #reviews .review-disclosure-ready figure:not(.review-expanded) .review-remainder { display: none; }
+  #reviews .review-disclosure-ready figure:not(.review-expanded) .review-ellipsis { display: inline; }
+  #reviews .review-disclosure-ready .review-expand {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 .35rem;
+    margin-left: -.35rem;
+    border: 0;
+    background: transparent;
+    color: var(--teal);
+    font: 700 .875rem/1.2 var(--display);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+    cursor: pointer;
+  }
+  #reviews .review-expand:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+}

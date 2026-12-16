@@ -85,7 +85,8 @@ $$('dialog').forEach(dialog => {
 });
 
 const gallery = $('#proofGalleryGrid');
-function trackSlider(track, prev, next, position) {
+function trackSlider(track, prev, next, position, onSlideChange) {
+  let previous = -1;
   const cards = Array.from(track.children);
   const offset = index => cards[index].offsetLeft - cards[0].offsetLeft;
   function current() {
@@ -100,7 +101,12 @@ function trackSlider(track, prev, next, position) {
     prev.disabled = track.scrollLeft <= 2;
     next.disabled = track.scrollLeft >= end - 2;
     if (position) {
-      const first = current() + 1;
+      const selected = current();
+      if (selected !== previous) {
+        if (previous >= 0) onSlideChange?.(cards[previous]);
+        previous = selected;
+      }
+      const first = selected + 1;
       const visible = Math.max(1, Math.round(track.clientWidth / cards[0].getBoundingClientRect().width));
       const last = Math.min(cards.length, first + visible - 1);
       position.textContent = (first === last ? first : first + '–' + last) + ' of ' + cards.length;
@@ -119,7 +125,19 @@ function trackSlider(track, prev, next, position) {
   sync();
 }
 trackSlider(gallery, $('#proof [data-action="prev"]'), $('#proof [data-action="next"]'));
-trackSlider($('#original-review-cards'), $('#reviewPrev'), $('#reviewNext'), $('#reviewPosition'));
+const reviewTrack = $('#original-review-cards');
+function setReviewExpanded(button, expanded) {
+  button.setAttribute('aria-expanded', String(expanded));
+  button.closest('figure').classList.toggle('review-expanded', expanded);
+  button.firstChild.textContent = expanded ? 'Read less' : 'Read more';
+}
+for (const button of $$('.review-expand', reviewTrack)) {
+  button.addEventListener('click', () => setReviewExpanded(button, button.getAttribute('aria-expanded') !== 'true'));
+}
+reviewTrack.classList.add('review-disclosure-ready');
+trackSlider(reviewTrack, $('#reviewPrev'), $('#reviewNext'), $('#reviewPosition'), previous => {
+  if (mobile.matches) setReviewExpanded($('.review-expand', previous), false);
+});
 
 // The enquiry suburb identifies the matching plan.
 const bookingArea = $('#bookingSuburb');
