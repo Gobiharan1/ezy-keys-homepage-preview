@@ -68,22 +68,6 @@ addEventListener('resize', queueUpdate);
 addEventListener('load', queueUpdate);
 queueUpdate();
 
-// On Safari a tapped button may not take focus. Establish a reliable
-// return target before opening each native modal dialog.
-const method = $('#methodModal');
-function openDialog(dialog, trigger) {
-  trigger.focus({preventScroll:true});
-  dialog.showModal();
-}
-$('#openMethodModalBtn').addEventListener('click', event => openDialog(method, event.currentTarget));
-$('#modalBookCta').addEventListener('click', () => method.close());
-$$('dialog').forEach(dialog => {
-  $('.close', dialog).addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
-});
-
 const gallery = $('#proofGalleryGrid');
 function trackSlider(track, prev, next, position) {
   const cards = Array.from(track.children);
@@ -141,14 +125,13 @@ const confirmation = $('#bookingConfirmation');
 const submitStatus = $('#submitStatus');
 const submitButton = $('#submitEnquiry');
 const emailEndpoint = form.dataset.enquiryEndpoint.trim();
-if (emailEndpoint) submitStatus.textContent = 'Your details are sent to Ezy Keys so they can reply.';
 const statusLine = $('#bookingStatus');
 let selected = null;
 
 function editEnquiry() {
   show(form);
   hide(confirmation);
-  if (emailEndpoint) submitStatus.textContent = 'Your details are sent to Ezy Keys so they can reply.';
+  submitStatus.textContent = '';
 }
 function currentZone() {
   return bookingArea.value ? (extendedAreas.has(bookingArea.value) ? 'extended' : 'local') : undefined;

@@ -16,14 +16,14 @@
 .revised-hero .google-disc{display:flex}
 .revised-hero .google-icon{width:1.05rem;height:1.05rem}
 .revised-hero .stars{display:inline-flex;gap:.1rem}
-.revised-hero .stars .icon{width:.82rem;height:.82rem;color:#976000}
+.revised-hero .stars .icon{width:.82rem;height:.82rem;color:var(--amber)}
 .revised-hero .hero-service{font-size:clamp(.77rem,1.5vw,.95rem);margin:.67rem auto 0;color:#fff;line-height:1.35;text-wrap:balance}
 .static-photo:hover img{transform:none}
 #reviews .review-rating{text-decoration:none;color:var(--pine);gap:.44rem;flex-wrap:wrap}
 .review-total{color:var(--muted);font-size:.9rem;font-weight:650}
-#reviews .review-carousel{position:relative;display:grid;grid-template-columns:none;grid-auto-columns:100%;grid-auto-flow:column;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;scrollbar-width:none;margin:1.35rem 0 0}
+#reviews .review-carousel{position:relative;display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;scrollbar-width:none;margin:1.35rem 0 0}
 #reviews .review-carousel::-webkit-scrollbar{display:none}
-#reviews .review-carousel figure{scroll-snap-align:start;min-width:0;width:auto;max-width:none;margin:0;border:1px solid #c2dacb;border-radius:1.15rem;padding:clamp(1.1rem,3vw,2.2rem);background:#ffffff80}
+#reviews .review-carousel figure{box-sizing:border-box;flex:0 0 100%;scroll-snap-align:start;min-width:0;width:auto;max-width:none;margin:0;border:1px solid #c2dacb;border-radius:1.15rem;padding:clamp(1.1rem,3vw,2.2rem);background:#ffffff80}
 #reviews .review-carousel blockquote{max-width:58ch}
 .review-controls{display:flex;gap:.75rem;justify-content:center;align-items:center;margin-top:.85rem}
 .review-controls .circle{width:2.45rem;height:2.45rem;flex:none}
@@ -82,7 +82,7 @@
 /* Second V2 revision */
 #reviews .review-carousel{--review-gap:1rem;gap:var(--review-gap)}
 @media(min-width:56.26rem){
-  #reviews .review-carousel{grid-auto-columns:calc((100% - var(--review-gap)) / 2)}
+  #reviews .review-carousel figure{flex-basis:calc((100% - var(--review-gap)) / 2)}
 }
 .suburb-finder{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--light);border:1px solid var(--line);border-radius:.95rem;padding:.85rem 1.15rem;margin:0 0 .85rem}
 .suburb-finder h3{font:750 1.08rem/1.2 var(--display);color:var(--pine)}
@@ -93,7 +93,7 @@
 #pricing .pricing-grid .plan{display:flex;flex-direction:column;min-width:0}
 #pricing .plan .select-plan-btn{margin-top:auto}
 .enquiry-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#submitStatus{min-height:1.33em}
+#submitStatus:empty{display:none}
 @media(max-width:56.25rem){
   #pricing .pricing-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.22rem,1.45vw,.75rem)}
   #pricing .pricing-grid .plan{padding:clamp(.37rem,1.3vw,.8rem);gap:.4rem}
@@ -182,3 +182,42 @@ img[src$="/solo-2.webp"]{--graduate-focus:48% 58%;--graduate-exposure:1.06;--gra
 img[src$="/solo-3.webp"]{--graduate-focus:65% 85%;--graduate-exposure:1.09;--graduate-contrast:1.015;--graduate-saturation:1.025}
 img[src$="/solo-4.webp"]{--graduate-focus:51% 58%;--graduate-exposure:1.065;--graduate-contrast:1.02;--graduate-saturation:1.02}
 img[src$="/solo-5.webp"]{--graduate-focus:0% 50%;--graduate-exposure:1.075;--graduate-contrast:1.015;--graduate-saturation:1.04}
+
+
+/* V2 polish: aligned method steps and legible phone cards. */
+#method .method-inner{max-width:58rem}
+#methodTitle,#method .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+#methodTitle{font-size:clamp(1.8rem,5.7vw,3.7rem);margin:0}
+#methodTitle>span{display:block;min-width:0;position:relative}
+#methodTitle .method-arrow{position:absolute;left:100%;top:50%;width:clamp(1rem,3vw,1.85rem);height:auto;transform:translate(-50%,-50%);fill:none;stroke:var(--brand-green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#method .phases{margin:clamp(.75rem,2vw,1.35rem) 0 0;max-width:none}
+#method .phase{display:grid;place-items:center;padding:0;min-height:0}
+#method .phase img{position:static;width:clamp(3.65rem,10vw,7.25rem);height:auto;margin:0}
+@media(max-width:47.5rem){
+  #method.section,#reviews.section{padding-block:clamp(2rem,7vw,3.5rem)}
+  #reviews .wrap,#pricing .wrap{width:calc(100% - clamp(1.25rem,6vw,2.75rem))}
+  #reviews .review-head{display:grid;gap:.65rem;justify-content:stretch}
+  #reviews .review-head h2{font-size:clamp(1.95rem,7.3vw,2.75rem);text-wrap:balance}
+  #reviews .review-rating{width:fit-content;max-width:100%}
+  #reviews .review-carousel{--review-gap:.7rem;margin-top:1rem}
+  #reviews .review-carousel figure{min-height:0;padding:1rem;overflow-wrap:anywhere}
+  #reviews .review-carousel blockquote{margin:.55rem 0 .35rem;font-size:1rem;line-height:1.45;text-wrap:wrap}
+  #reviews .review-carousel br+br{display:none}
+  #reviews .review-carousel figcaption{margin-top:.4rem}
+  #reviews .review-controls .circle{width:2.75rem;height:2.75rem}
+  #pricing.section{padding-block:clamp(1.65rem,6vw,2.75rem)}
+  #pricing .pricing-head{margin-bottom:.85rem}
+  #pricing .pricing-head h2{font-size:clamp(2rem,8.6vw,3.25rem);line-height:1.06}
+  #pricing .pricing-head .lead{font-size:.9375rem;line-height:1.4}
+  #pricing .suburb-finder{padding:.7rem;gap:.65rem;margin-bottom:.75rem}
+  #pricing .suburb-finder h3{font-size:.975rem}
+  #pricing .suburb-finder p,#pricing .suburb-finder select{font-size:.8125rem}
+  #pricing .suburb-finder select{min-height:2.75rem}
+  #pricing .pricing-grid{gap:clamp(.3rem,1.6vw,.7rem)}
+  #pricing .pricing-grid .plan{gap:.45rem;padding:clamp(.36rem,1.6vw,.75rem)}
+  #pricing .plan h3{font-size:clamp(.86rem,3.75vw,1.17rem);line-height:1.17;overflow-wrap:normal}
+  #pricing .plan .price strong{font-size:clamp(1.48rem,6vw,2.3rem)}
+  #pricing .plan .price span,#pricing .plan-zone{font-size:.75rem}
+  #pricing .plan .select-plan-btn{font-size:.875rem;min-height:2.75rem}
+  #pricing .note{font-size:.8125rem;line-height:1.35}
+}
