@@ -9,8 +9,8 @@
   <title>Ezy Keys Driving School | Automatic lessons in Melbourne’s south-east</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/design.css?v=10">
-  <link rel="stylesheet" href="assets/v2-revisions.css?v=16">
-  <script defer src="assets/interaction.js?v=16"></script>
+  <link rel="stylesheet" href="assets/v2-revisions.css?v=17">
+  <script defer src="assets/interaction.js?v=17"></script>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -129,28 +129,29 @@
     </section>
     <section id="method" class="section" aria-labelledby="methodTitle">
       <div class="wrap method-inner">
-        <h2 id="methodTitle" aria-label="Assess, Fix, Pass"><span>Assess</span><span class="method-arrow" aria-hidden="true">→</span><span>Fix</span><span class="method-arrow" aria-hidden="true">→</span><em>Pass</em></h2>
+        <p class="eyebrow">Drive test preparation</p>
+        <h2 id="methodTitle">Ready to pass <em>first go?</em></h2>
         <div class="phases">
           <svg class="route" viewBox="0 0 900 90" preserveAspectRatio="none" aria-hidden="true">
             <path d="M15 42C155-68 319 150 459 40S733 130 895 39" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="10 10" vector-effect="non-scaling-stroke"/>
           </svg>
           <div class="phase">
             <img src="assets/assess-checklist.svg" width="116" height="104" alt="" loading="lazy">
-            <h3>Assess</h3>
-            <p>Your instructor watches you drive and picks out the skills you need to work on.</p>
+            <h3>Assess<span class="method-arrow" aria-hidden="true">→</span></h3>
+            <p>We run a mock test like a real tester and spot what needs fixing.</p>
           </div>
           <div class="phase">
             <img src="assets/fix-checklist.svg" width="116" height="104" alt="" loading="lazy">
-            <h3>Fix</h3>
-            <p>Practise the tricky parts together, from changing lanes to busy roundabouts.</p>
+            <h3>Fix<span class="method-arrow" aria-hidden="true">→</span></h3>
+            <p>We fix weak spots like head checks, parallel parking, speed control and roundabouts.</p>
           </div>
           <div class="phase">
             <img src="assets/pass.svg" width="116" height="104" alt="" loading="lazy">
             <h3>Pass</h3>
-            <p>Practise independent driving on roads around your test centre.</p>
+            <p>Practise on roads around your local VicRoads test centre.</p>
           </div>
         </div>
-        <button type="button" class="button dark" id="openMethodModalBtn" aria-haspopup="dialog">How our method works</button>
+        <a class="button dark" href="#enquiry">Book Your Test Prep Lesson</a>
       </div>
     </section>
     <section id="proof" class="section" aria-labelledby="proofTitle">
@@ -360,27 +361,5 @@
     <a class="button" href="tel:0417545545"><svg class="icon" aria-hidden="true" focusable="false"><use href="#phone"/></svg> Call <span>0417 545 545</span></a>
     <a class="button dark" href="#book"><svg class="icon" aria-hidden="true" focusable="false"><use href="#calendar"/></svg> Book a lesson</a>
   </div>
-  <dialog id="methodModal" aria-labelledby="methodModalTitle">
-    <div class="method-detail">
-      <button type="button" class="circle close" id="closeMethodModalBtn" aria-label="Close method details" autofocus><svg class="icon" aria-hidden="true" focusable="false"><use href="#close"/></svg></button>
-      <p class="eyebrow">Our method</p>
-      <h2 id="methodModalTitle">Three steps to driving solo</h2>
-      <ol>
-        <li>
-          <h3>Assess your driving</h3>
-          <p>Beginners start on quiet streets. If you’ve driven before, your instructor watches you tackle VicRoads tasks to see what needs practice.</p>
-        </li>
-        <li>
-          <h3>Build better habits</h3>
-          <p>Practise lane changes, multi-lane roundabouts and tricky intersections with your instructor in Melbourne traffic.</p>
-        </li>
-        <li>
-          <h3>Prepare for your test</h3>
-          <p>Drive near the Pakenham, Frankston or Dandenong VicRoads test centre so the roads feel familiar on test day.</p>
-        </li>
-      </ol>
-      <a class="button dark" id="modalBookCta" href="#book"><svg class="icon" aria-hidden="true" focusable="false"><use href="#calendar"/></svg> Book an assessment lesson</a>
-    </div>
-  </dialog>
 </body>
 </html>

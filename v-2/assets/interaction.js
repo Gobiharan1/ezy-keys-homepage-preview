@@ -68,22 +68,6 @@ addEventListener('resize', queueUpdate);
 addEventListener('load', queueUpdate);
 queueUpdate();
 
-// On Safari a tapped button may not take focus. Establish a reliable
-// return target before opening each native modal dialog.
-const method = $('#methodModal');
-function openDialog(dialog, trigger) {
-  trigger.focus({preventScroll:true});
-  dialog.showModal();
-}
-$('#openMethodModalBtn').addEventListener('click', event => openDialog(method, event.currentTarget));
-$('#modalBookCta').addEventListener('click', () => method.close());
-$$('dialog').forEach(dialog => {
-  $('.close', dialog).addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
-});
-
 const gallery = $('#proofGalleryGrid');
 function trackSlider(track, prev, next, position, onSlideChange) {
   let previous = -1;

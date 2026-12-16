@@ -186,8 +186,24 @@ img[src$="/solo-5.webp"]{--graduate-focus:0% 50%;--graduate-exposure:1.075;--gra
 
 
 /* Preserve the original method cards; only the heading gains arrows. */
-#methodTitle{display:inline-flex;align-items:center;justify-content:center;gap:clamp(.38rem,2vw,1.35rem);white-space:nowrap}
-#methodTitle .method-arrow{font-size:.65em;line-height:1;color:var(--brand-green);letter-spacing:normal}
+#methodTitle{text-wrap:balance}
+#methodTitle em{white-space:nowrap}
+#method .phases{--phase-gap:clamp(1.5rem,3.2vw,3rem);column-gap:var(--phase-gap)}
+#method .phase h3{position:relative}
+#method .phase .method-arrow{
+  position:absolute;
+  left:calc(100% + var(--phase-gap) / 2);
+  top:50%;
+  transform:translate(-50%,-50%);
+  font-size:clamp(.8rem,2.25vw,1.25rem);
+  line-height:1;
+  color:var(--brand-green);
+}
+#enquiry{scroll-margin-top:5.5rem}
+@media(max-width:47.5rem){
+  #methodTitle{font-size:clamp(1.85rem,7.2vw,3rem)}
+  #method .phases{--phase-gap:clamp(.48rem,2.5vw,1.4rem)}
+}
 @media(max-width:47.5rem){
   #reviews.section{padding-block:clamp(2rem,7vw,3.5rem)}
   #reviews .wrap,#pricing .wrap{width:calc(100% - clamp(1.25rem,6vw,2.75rem))}
