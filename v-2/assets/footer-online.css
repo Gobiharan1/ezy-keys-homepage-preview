@@ -1,0 +1,15 @@
+footer .footer-online {
+  display:flex; flex-wrap:wrap; gap:.55rem;
+  margin-top:.95rem; margin-bottom:.25rem;
+}
+footer .footer-online a {
+  display:inline-grid; place-items:center; flex:none;
+  width:2.75rem; height:2.75rem; border-radius:50%;
+  border:1px solid #8596b055; background:#ffffff0c;
+}
+footer .footer-online a:hover {background:#ffffff20;border-color:#aec1d9}
+footer .footer-online a:focus-visible {outline:2px solid #8ce5bd;outline-offset:3px}
+footer .footer-online svg {width:1.25rem;height:1.25rem;display:block}
+footer .footer-online-instagram svg {color:#ff96bc}
+footer .footer-online-facebook svg {color:#8ebaff}
+footer .footer-online-google svg {background:#fff;border-radius:50%;padding:.18rem}

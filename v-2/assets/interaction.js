@@ -11,7 +11,9 @@ $('#footerYear').textContent = new Date().getFullYear();
 const header = $('.site-header');
 const menu = $('#navigation');
 const menuToggle = $('.menu-toggle');
-const sections = $$('a:not(.mobile-link)', menu).map(link => [link, $(link.hash)]);
+const sections = $$('a[href^="#"]:not(.mobile-link)', menu)
+  .map(link => [link, document.getElementById(link.hash.slice(1))])
+  .filter(([, section]) => section);
 const mobileNav = matchMedia('(max-width: 56.25rem)');
 const mobileActions = $('.mobile-actions');
 const mainActions = $('.revised-hero');
@@ -123,11 +125,24 @@ trackSlider(reviewTrack, $('#reviewPrev'), $('#reviewNext'), $('#reviewPosition'
   if (mobile.matches) setReviewExpanded($('.review-expand', previous), false);
 });
 
+// A modal keeps the full test checklist readable without stretching the pricing row.
+const testDetails = $('#testDetails');
+const showTestDetails = $('#showTestDetails');
+showTestDetails.addEventListener('click', () => testDetails.showModal());
+$('#closeTestDetails').addEventListener('click', () => testDetails.close());
+testDetails.addEventListener('click', event => {
+  if (event.target !== testDetails) return;
+  const bounds = testDetails.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) testDetails.close();
+});
+testDetails.addEventListener('close', () => showTestDetails.focus({preventScroll:true}));
+
 // The enquiry suburb identifies the matching plan.
 const bookingArea = $('#bookingSuburb');
 const pricingArea = $('#pricingSuburb');
+const suburbChips = $$('[data-hero-suburb]');
 const finderRate = $('#finderRate');
-const extendedAreas = new Set(['Berwick', 'Clyde North', 'Cranbourne East']);
 const zonePlans = {
   local: {card: $('#cardLocal'), zoneName: 'Local zone', duration: '60 minutes'},
   extended: {card: $('#cardExtended'), zoneName: 'Extended zone', duration: '90 minutes'}
@@ -152,7 +167,7 @@ function editEnquiry() {
   submitStatus.textContent = '';
 }
 function currentZone() {
-  return bookingArea.value ? (extendedAreas.has(bookingArea.value) ? 'extended' : 'local') : undefined;
+  return bookingArea.selectedOptions[0]?.closest('optgroup')?.dataset.zone;
 }
 function syncPlan() {
   const zone = currentZone();
@@ -177,7 +192,7 @@ function syncPlan() {
     });
     statusLine.append(switchBtn);
   } else if (rate && !selected) {
-    statusLine.textContent = rate.zoneName + ' · ' + rate.duration + ' · ' + rate.price;
+    statusLine.textContent = rate.zoneName + ' · ' + rate.duration + ' · ' + rate.price + (zone === 'extended' ? ' (90-minute lessons only)' : '');
   } else if (selected) {
     statusLine.textContent = 'Please confirm the current rate when you enquire.';
   }
@@ -186,9 +201,12 @@ function setSuburb(value) {
   if (!confirmation.hidden) editEnquiry();
   bookingArea.value = value;
   pricingArea.value = value;
+  for (const chip of suburbChips) {
+    chip.setAttribute('aria-pressed', String(chip.dataset.heroSuburb === value));
+  }
   const zone = currentZone();
   const rate = zonePlans[zone];
-  finderRate.textContent = rate ? rate.zoneName + ' · ' + rate.duration + ' · ' + rate.price : 'See which lesson applies in your area.';
+  finderRate.textContent = rate ? rate.zoneName + ' · ' + rate.duration + ' · ' + rate.price + (zone === 'extended' ? ' (90-minute lessons only)' : '') : 'See which lesson applies in your area.';
   for (const [key, plan] of Object.entries(zonePlans)) {
     plan.card.classList.toggle('matched', key === zone);
     $('.plan-match', plan.card).hidden = key !== zone;
@@ -199,6 +217,13 @@ function choose(card) {
   editEnquiry();
   selected = card ? {zone: card.dataset.zone, label: $('[data-plan]', card).dataset.plan} : null;
   syncPlan();
+}
+for (const chip of suburbChips) {
+  chip.addEventListener('click', () => {
+    setSuburb(chip.dataset.heroSuburb);
+    pricingArea.focus({preventScroll:true});
+    pricingSection.scrollIntoView({block:'start'});
+  });
 }
 pricingArea.addEventListener('change', () => setSuburb(pricingArea.value));
 bookingArea.addEventListener('change', () => setSuburb(bookingArea.value));

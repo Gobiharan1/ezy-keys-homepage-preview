@@ -1,0 +1,54 @@
+/* Keep the original page layout; only adjust pricing cards and the suburb control. */
+.suburb-panel {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;
+  gap:1.25rem 2rem;background:#ebf8f2;border:1px solid #a3d6c2;border-left:4px solid #007f5f;
+  border-radius:16px;padding:clamp(1rem,3vw,1.6rem);margin-bottom:clamp(1.85rem,4vw,3rem);
+}
+.suburb-intro {display:flex;align-items:center;gap:.85rem}
+.suburb-intro i {display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:50%;background:#00775a;color:#fff;font-size:1.15rem}
+.suburb-intro h2 {font-size:clamp(1.3rem,2.35vw,1.75rem);color:#112d42;line-height:1.2;margin:0 0 .3rem}
+.suburb-intro p {color:#36574f;margin:0;line-height:1.45}
+.suburb-input label {display:block;margin-bottom:.25rem;font-weight:700;color:#112d42}
+.suburb-select {position:relative}
+.suburb-select select {appearance:none;width:100%;min-height:3rem;border-radius:8px;border:1px solid #779c91;background:#fff;padding:.6rem 2.4rem .6rem .75rem;color:#112d42;font:inherit}
+.suburb-select select:focus-visible {outline:2px solid #00775a;outline-offset:2px}
+.suburb-select i {position:absolute;right:.8rem;top:50%;transform:translateY(-50%);pointer-events:none;color:#00775a}
+#areaResult {color:#36574f;font-size:.9rem;line-height:1.4;margin:.45rem 0 0;min-height:2.8em}
+.pricing-container-1 .pricing-grid-1 {grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(.7rem,2vw,1.55rem)}
+.pricing-grid-1 .card {justify-content:flex-start;min-width:0;height:auto;min-height:11rem;padding:1.55rem clamp(.85rem,2vw,1.55rem) 1.1rem;gap:.45rem}
+.pricing-grid-1 .card-title {font-size:1rem;color:#112d42;font-weight:650;margin:0}
+.pricing-grid-1 .card-price,.package-details-card .package-price {line-height:1.15;margin:.15rem 0 .25rem}
+.pricing-grid-1 .lesson-restriction {font-size:.875rem;line-height:1.45;color:#36574f;margin:0}
+.pricing-grid-1 .is-match {border-color:#007f5f;background:#effaf5;box-shadow:inset 0 0 0 1px #007f5f}
+.pricing-grid-1 .pricing-offer-tag {margin-top:.15rem;padding:.5rem .6rem;flex-wrap:wrap}
+.pricing-grid-1 .pricing-offer-price {margin-left:0}
+.package-details-card .package-features-list {margin-bottom:1.35rem}
+.package-details-card .package-features-list li {margin-bottom:.65rem}
+@media(max-width:43rem) {
+ .suburb-panel {grid-template-columns:minmax(0,1fr);gap:1rem}
+ .pricing-container-1 .pricing-grid-1 {grid-template-columns:minmax(0,1fr);gap:1.1rem}
+ .pricing-grid-1 .card {min-height:0;padding:1rem;gap:.35rem}
+ .pricing-grid-1 .card.featured {margin-top:.35rem;padding-top:1.35rem}
+ .pricing-grid-1 .card-price {font-size:2rem}
+ .pricing-grid-1 .pricing-offer-price {margin-left:auto}
+}
+/* Service-area lesson cards use the same soft green and selected outline as V2 Home. */
+.pricing-container-1 .pricing-grid-1 {grid-template-columns:repeat(2,minmax(0,1fr))}
+.pricing-grid-1 .lesson-rate-card {background:#f0f8f4;border:1px solid #cbe6d8;padding:clamp(1rem,3vw,1.65rem);gap:.6rem}
+.pricing-grid-1 .lesson-rate-card.is-match {background:#e0f3e9;border-color:#007f73;box-shadow:inset 0 0 0 1px #007f73,0 10px 25px #0c48381a}
+.pricing-grid-1 .lesson-rate-card .card-title {font-size:clamp(1.05rem,2.2vw,1.35rem);line-height:1.25}
+.lesson-rate-card .card-price {display:flex;align-items:baseline;flex-wrap:wrap;gap:.6rem;font-size:clamp(2.15rem,4vw,3.4rem)}
+.lesson-rate-card .card-price span {font-size:.9rem;font-weight:600;color:#36574f}
+.lesson-match {font-size:.8rem;font-weight:750;line-height:1.3;color:#fff;background:#00695d;border-radius:999px;padding:.3rem .65rem}
+.lesson-match[hidden] {display:none}
+.lesson-suburbs {display:flex;flex-wrap:wrap;gap:.38rem;margin:.25rem 0 0;padding:0;list-style:none}
+.lesson-suburbs li {display:inline-block;border:1px solid #bfd9cb;background:#fff;border-radius:99px;padding:.25rem .55rem;font-size:.875rem;line-height:1.3;color:#244942}
+.lesson-suburbs .selected-suburb {background:#00695d;color:white;border-color:#00695d;font-weight:700}
+@media(max-width:39rem) {
+  .pricing-container-1 .pricing-grid-1 {grid-template-columns:minmax(0,1fr)}
+}
+/* Keep deep-linked package details visible below the sticky site header. */
+#drive-test-package {scroll-margin-top:8rem}
+@media(max-width:48rem) {
+  #drive-test-package {scroll-margin-top:5.25rem}
+}

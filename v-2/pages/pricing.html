@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing & Packages | Ezy Keys Driving School</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/legacy-pricing-layout.css?v=1">
+
+
+    <style>
+        /* --- Reset & Base Styles --- */
+
+
+        body {
+            background-color: #fcfefe;
+            color: #2b2d42;
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevents any accidental horizontal scroll */
+        }
+
+        /* Page-specific fallback: remains effective if an older global stylesheet is cached. */
+        .hero .pricing-hero-content {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 18px !important;
+        }
+
+        .hero .pricing-hero-content h1,
+        .hero .pricing-hero-content p {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+
+        /* --- Main Content Layout --- */
+        .content-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+</style>
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="stylesheet" href="../assets/pricing-page.css?v=4">
+    <script defer src="../assets/pricing-page.js?v=3"></script>
+  <link rel="stylesheet" href="../assets/footer-online.css?v=2">
+</head>
+<body>
+
+     <header>
+    <div class="logo">
+        <a href="../">
+            <span class="ezy-brand-logo"><img src="../assets/legacy-pricing-logo.webp" alt="Ezy Keys Driving School Logo"></span>
+        </a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+        <a href="../">Home</a>
+        <a href="https://ezykeys.com.au/pages/About.html">About Us</a>
+        <a href="pricing.html" aria-current="page" class="active">Pricing</a>
+        <a href="https://ezykeys.com.au/pages/contactus.html">Contact Us</a>
+        <a href="https://ezykeys.com.au/pages/Successful_students.html">Successful Students</a>
+        <a href="https://ezykeys.com.au/pages/Why90minutes.html">Why 90 Minutes</a>
+    <a href="https://ezykeys.com.au/pages/victorian-drive-test.html">Drive Test Guide</a>
+</nav>
+         <a href="tel:0417545545" class="phone-btn pc">📞 0417 545 545</a>
+
+    <!-- Mobile Hamburger Button -->
+    <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</header>
+
+<div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+<!-- Mobile Navigation Overlay -->
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="../">Home</a>
+    <a href="https://ezykeys.com.au/pages/About.html">About Us</a>
+    <a href="pricing.html" aria-current="page">Pricing</a>
+    <a href="https://ezykeys.com.au/pages/contactus.html">Contact Us</a>
+    <a href="https://ezykeys.com.au/pages/Successful_students.html">Successful Students</a>
+    <a href="https://ezykeys.com.au/pages/Why90minutes.html">Why 90 Minutes</a>
+    <a href="tel:0417545545" class="phone-btn">📞 0417 545 545</a>
+<a href="https://ezykeys.com.au/pages/victorian-drive-test.html">Drive Test Guide</a>
+</nav>
+
+
+     <section class="hero">
+        <div class="hero-content pricing-hero-content">
+        <h1>Pricing & Packages</h1>
+        <p>Compare automatic driving lesson rates by suburb and see what’s included in the Drive Test Package.</p>
+        </div>
+    </section>
+    <main class="content-wrapper">
+        <section class="suburb-panel" aria-labelledby="suburbHeading">
+            <div class="suburb-intro">
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                <div>
+                    <h2 id="suburbHeading">Find your suburb</h2>
+                    <p>Check which lesson offers apply in your area.</p>
+                </div>
+            </div>
+            <div class="suburb-input">
+                <label for="pageSuburb">Your suburb</label>
+                <div class="suburb-select"><select id="pageSuburb" aria-describedby="areaResult">
+                  <option value="">Select your suburb</option>
+                  <optgroup data-zone="local" label="1-hour lessons · $69">
+                    <option value="Hampton Park">Hampton Park</option>
+                    <option value="Lynbrook">Lynbrook</option>
+                    <option value="Lyndhurst">Lyndhurst</option>
+                    <option value="Cranbourne North">Cranbourne North</option>
+                    <option value="Cranbourne West">Cranbourne West</option>
+                    <option value="Narre Warren South">Narre Warren South</option>
+                  </optgroup>
+                  <optgroup data-zone="extended" label="90-minute lessons only · $105">
+                    <option value="Berwick">Berwick</option>
+                    <option value="Clyde">Clyde</option>
+                    <option value="Clyde North">Clyde North</option>
+                    <option value="Cranbourne">Cranbourne</option>
+                    <option value="Cranbourne East">Cranbourne East</option>
+                  </optgroup>
+                  <option value="other">My suburb isn’t listed</option>
+                </select>
+                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </div>
+                <p id="areaResult" role="status">Choose a suburb to see its lesson length and price.</p>
+            </div>
+        </section>
+
+        <section class="pricing-container-1">
+            <h2>Single Lessons</h2>
+
+            <div class="pricing-grid-1">
+                <article class="card lesson-rate-card" data-zone="local">
+                    <span class="lesson-match" hidden>Matches your suburb</span>
+                    <h3 class="card-title">1-hour lesson</h3>
+                    <p class="card-price"><strong>$69</strong> <span>per hour</span></p>
+                    <ul class="lesson-suburbs" aria-label="Suburbs for this lesson">
+                            <li>Hampton Park</li>
+                            <li>Lynbrook</li>
+                            <li>Lyndhurst</li>
+                            <li>Cranbourne North</li>
+                            <li>Cranbourne West</li>
+                            <li>Narre Warren South</li>
+                    </ul>
+                </article>
+                <article class="card lesson-rate-card" data-zone="extended">
+                    <span class="lesson-match" hidden>Matches your suburb</span>
+                    <h3 class="card-title">90-minute lesson only</h3>
+                    <p class="card-price"><strong>$105</strong> <span>per lesson</span></p>
+                    <ul class="lesson-suburbs" aria-label="Suburbs for this lesson">
+                            <li>Berwick</li>
+                            <li>Clyde</li>
+                            <li>Clyde North</li>
+                            <li>Cranbourne</li>
+                            <li>Cranbourne East</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="drive-test-section" id="drive-test-package" aria-labelledby="drive-test-title">
+            <div class="drive-test-header">
+                <h2 id="drive-test-title">Drive Test Package</h2>
+                <p>Get test-ready with structured lessons, route practice, and confidence-building coaching.</p>
+            </div>
+
+            <div class="drive-test-layout">
+                <div class="drive-test-image-container">
+                    <img src="../assets/legacy-pricing-car.webp" loading="lazy" width="1120" height="840" alt="Ezy Keys Dual-Control Toyota Yaris Cross">
+                </div>
+
+                <div class="package-details-card">
+                    <h3>Drive Test Package</h3>
+                    <div class="package-price">$250</div>
+
+                    <ul class="package-features-list">
+                        <li><span class="check-icon">✓</span> Includes a 90 minutes lesson prior to the test</li>
+                        <li><span class="check-icon">✓</span> Meet up/Drop off at VicRoads</li>
+                        <li><span class="check-icon">✓</span> Includes the use of the instructor's car for the test</li>
+                        <li><span class="check-icon">✓</span> Includes the presence of the instructor during the driving test</li>
+                        <li><span class="check-icon">✓</span> Excludes all Vicroads fees</li>
+                    </ul>
+
+                    <button type="button" class="btn-book-now" id="bookTest">Book Now</button>
+                </div>
+            </div>
+        </section>
+
+    </main> <section class="cta-banner-section">
+        <div class="cta-banner-container">
+            <h2>Start Your Driving Journey</h2>
+            <p>Get In Touch Now</p>
+            <div class="cta-banner-buttons">
+                <a href="tel:0417545545" class="cta-btn-phone">
+                    <i class="fas fa-phone-volume"></i> Call or Text Us 0417 545 545
+                </a>
+                <a href="https://wa.me/61417545545" target="_blank" rel="noopener noreferrer" class="cta-btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about-col">
+                <div class="footer-logo">
+                    <span class="ezy-brand-logo"><img src="../assets/legacy-pricing-logo.webp" alt="Ezy Keys Driving School Logo"></span>
+                </div>
+                <p class="footer-desc">
+                    EzyKeys is a passionate and experienced driving school, with a dedicated instructor ready to make our roads safe by guiding and coaching young learners in the right path for their driving independence. We believe that prevention is the first priority when it comes to major road related safety issues in Victoria. As an experienced instructor we carry a responsibility to develop intelligent and disciplined drivers who will help keep our roads safe.
+                </p>
+        <nav class="footer-online" aria-label="Find Ezy Keys online">
+          <a class="footer-online-instagram" href="https://www.instagram.com/ezykeysdrivingschool/?hl=en" aria-label="Follow Ezy Keys on Instagram" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.75" cy="6.25" r="1.2" fill="currentColor"/></svg>
+          </a>
+          <a class="footer-online-facebook" href="https://www.facebook.com/p/Ezy-Keys-Driving-School-100063526032073/" aria-label="Follow Ezy Keys on Facebook" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.8 22v-8.8h3l.45-3.44H13.8v-2.2c0-1 .28-1.68 1.73-1.68h1.85V2.8c-.32-.04-1.42-.13-2.7-.13-2.68 0-4.51 1.63-4.51 4.63v2.46H7.15v3.44h3.02V22z"/></svg>
+          </a>
+          <a class="footer-online-google" href="https://www.google.com/maps/search/?api=1&amp;query=Ezy+Keys+Driving+School&amp;query_place_id=ChIJJcD9CKxD0WoRPQdKG_aLUF8" aria-label="See Ezy Keys on Google Maps" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"></path>
+              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"></path>
+              <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"></path>
+              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"></path></svg>
+          </a>
+        </nav>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../">Home</a></li>
+                    <li><a href="https://ezykeys.com.au/pages/About.html">About Us</a></li>
+                    <li><a href="pricing.html" aria-current="page" class="active">Pricing</a></li>
+                    <li><a href="https://ezykeys.com.au/pages/contactus.html">Contact Us</a></li>
+                    <li><a href="https://ezykeys.com.au/pages/Successful_students.html">Successful Students</a></li>
+</ul>
+            </div>
+
+            <div>
+                <h3>Get In Touch</h3>
+                <ul class="footer-contact-list">
+                    <li>
+                        <a href="tel:0417545545">
+                            <i class="fas fa-phone-volume icon-pink"></i> 0417 545 545
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://wa.me/61417545545" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp icon-green"></i> WhatsApp
+                        </a>
+                    </li>
+                    <li>
+                        <span class="location-item">
+                            <i class="fas fa-map-marker-alt icon-pink"></i> Hampton Park, Lynbrook, Lyndhurst, Cranbourne North, Cranbourne West, Narre Warren South, Berwick, Clyde, Clyde North, Cranbourne &amp; Cranbourne East
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom-wrapper">
+            <div class="footer-bottom-line"></div>
+            <div class="footer-bottom-content">
+                <p class="copyright">© 2026 All rights reserved.</p>
+                <p class="credits">Powered by <a href="https://nuwalidigital.com/" rel="nofollow" class="syncfuse-text">Nuwali Digital Solutions</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
